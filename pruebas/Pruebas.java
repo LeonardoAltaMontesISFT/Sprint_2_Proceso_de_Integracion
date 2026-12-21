@@ -23,6 +23,14 @@ public class Pruebas {
         caso("T03", "7900", () -> Envios.cotizar(501, false));
         caso("T04", "0", () -> Envios.cotizar(501, true));
         // Completen T05 a T10 antes de comenzar las dos alternativas.
+        caso("T05", "14900", () -> Envios.total(10000, 500, false));
+        caso("T06", "17900", () -> Envios.total(10000, 501, false));
+        caso("T07", "10000", () -> Envios.total(10000, 250, true));
+        caso("T08", "IllegalArgumentException/gramos", () -> Envios.cotizar(0, true));
+        caso("T09", "IllegalArgumentException/gramos", () -> Envios.total(1500, -1, false));
+        caso("T10", "IllegalArgumentException/subtotal", () -> Envios.total(-1, 0, true));
+        
+        
         System.out.printf("casos=%d fallos=%d%n", casos, fallos);
         if (fallos > 0) System.exit(1);
     }
