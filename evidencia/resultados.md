@@ -2,9 +2,9 @@
 
 ## Verificación inicial y control
 
-- Versión de las pruebas y coincidencia entre las dos ejecuciones de base.
-- Cambio intencional del control, resultados de T02 y T05, diferencia en centavos y explicación.
-- Resultado de la comparación con el commit de preparación. Si hay cambios, expliquen cómo afectan la atribución.
+- Las dos ejecuciones de la base coincidieron en los diez casos y terminaron con `casos=10 fallos=0`.
+- En el control se cambió `<= 500` por `< 500` únicamente en `cotizar`. T02 fue el único fallo. A 500 g, la cotización subió de 4900 a 7900 centavos, una diferencia de 3000 centavos. T05 siguió pasando con 14900 porque `total` conserva su propia regla.
+- La comparación mostró un cambio en `Pruebas.java`. El commit de preparación (`7109f30`) tenía cuatro casos y la versión actual tiene diez. Los seis casos añadidos vienen del commit `c72a06b` de Óscar. La base, el control, el script y los archivos de la decisión previa coinciden con el commit de preparación.
 
 ## Comparación
 
