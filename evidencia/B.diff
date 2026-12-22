@@ -1,0 +1,41 @@
+diff --git a/base/Envios.java b/B/Envios.java
+index 536ba3a..8a1c8d8 100644
+--- a/base/Envios.java
++++ b/B/Envios.java
+@@ -1,16 +1,14 @@
+ public final class Envios {
++
+     private Envios() {}
+ 
+     public static int cotizar(int gramos, boolean recoge) {
+-        if (gramos <= 0) throw new IllegalArgumentException("gramos");
+-        if (recoge) return 0;
+-        return gramos <= 500 ? 4900 : 7900;
++        return PoliticaEnvio.calcularTarifa(gramos, recoge);
+     }
+ 
+     public static int total(int subtotal, int gramos, boolean recoge) {
+         if (subtotal < 0) throw new IllegalArgumentException("subtotal");
+-        if (gramos <= 0) throw new IllegalArgumentException("gramos");
+-        int tarifa = recoge ? 0 : (gramos <= 500 ? 4900 : 7900);
+-        return subtotal + tarifa;
++
++        return subtotal + PoliticaEnvio.calcularTarifa(gramos, recoge);
+     }
+ }
+diff --git a/B/PoliticaEnvio.java b/B/PoliticaEnvio.java
+new file mode 100644
+index 0000000..e9b7310
+--- /dev/null
++++ b/B/PoliticaEnvio.java
+@@ -0,0 +1,10 @@
++final class PoliticaEnvio {
++
++    private PoliticaEnvio() {}
++
++    static int calcularTarifa(int gramos, boolean recoge) {
++        if (gramos <= 0) throw new IllegalArgumentException("gramos");
++        if (recoge) return 0;
++        return gramos <= 500 ? 4900 : 7900;
++    }
++}
