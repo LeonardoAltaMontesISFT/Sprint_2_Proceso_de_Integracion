@@ -3,7 +3,8 @@
 Comiencen por [el anexo técnico](Anexo_tecnico_Sprint_2_Leonardo_Oscar.md). Trabajen en la carpeta que contiene este archivo. Ejecuten `bash verificar.sh base` con un JDK 17 o 21. La entrega inicial incluye T01 a T04. Deben obtener `casos=4 fallos=0`.
 
 ## Guía de reproducción que completará el equipo
-
+Commit de preparacion 
+Identificador: 7109f30874bc1294a0d3eda1ccfc254836676745
 - Integrantes, aportación de cada uno y enlaces a los commits correspondientes.
 - Sistema operativo, versiones del JDK y de Git, requisitos y forma de obtener una copia limpia.
 - Identificador completo del commit de preparación y pasos para comprobar que no cambiaron las pruebas ni las decisiones previas.
