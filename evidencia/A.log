@@ -1,0 +1,16 @@
+variante=A
+javac 17.0.19
+compilando...
+ejecutando...
+id | esperado | obtenido | estado
+T01 | 4900 | 4900 | OK
+T02 | 4900 | 4900 | OK
+T03 | 7900 | 7900 | OK
+T04 | 0 | 0 | OK
+T05 | 14900 | 14900 | OK
+T06 | 17900 | 17900 | OK
+T07 | 10000 | 10000 | OK
+T08 | IllegalArgumentException/gramos | IllegalArgumentException/gramos | OK
+T09 | IllegalArgumentException/gramos | IllegalArgumentException/gramos | OK
+T10 | IllegalArgumentException/subtotal | IllegalArgumentException/subtotal | OK
+casos=10 fallos=0
