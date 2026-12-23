@@ -10,24 +10,22 @@
 
 | Evidencia | A | B |
 |---|---|---|
-| Archivos y líneas donde se decide la tarifa | | |
-| Sitios de decisión antes y después | | |
-| Pruebas ejecutadas, aprobadas y fallidas | | |
-| D · Resolución | | |
-| T · Atribución | | |
-| V · Comportamiento | | |
-| S · Estructura | | |
-| Estado global | | |
-| Daño observado, no detectado o indeterminado | | |
-| Enlace a diferencia y registro de ejecución | | |
-| Minutos de implementación | | |
-| Minutos de verificación | | |
+| Archivos y líneas donde se decide la tarifa | `A/Envios.java`, línea 6 | `B/PoliticaEnvio.java`, línea 8 |
+| Sitios de decisión antes y después | 2 en la base → 1 en A | 2 en la base → 1 en B |
+| Pruebas ejecutadas, aprobadas y fallidas | 10 ejecutadas, 10 aprobadas, 0 fallidas | 10 ejecutadas, 10 aprobadas, 0 fallidas |
+| D · Resolución | Sí. `cotizar` y `total` llaman al mismo método privado `calcularTarifa` en las líneas 9 y 15 de `A/Envios.java`. | Sí. `cotizar` y `total` llaman a `PoliticaEnvio.calcularTarifa` en las líneas 6 y 12 de `B/Envios.java`. |
+| T · Atribución | Sí. La línea 15 de `A/Envios.java` sustituye el cálculo duplicado de `total` por una llamada a `calcularTarifa`. La base y A se verificaron con las mismas diez pruebas. | Sí. La línea 12 de `B/Envios.java` sustituye el cálculo duplicado de `total` por una llamada a `PoliticaEnvio.calcularTarifa`. La base y B se verificaron con las mismas diez pruebas. |
+| V · Comportamiento | Sí. Los diez resultados coinciden con la base. T02 conserva la tarifa de 4900 centavos y T10 conserva `IllegalArgumentException/subtotal`. | Sí. Los diez resultados coinciden con la base. T02 conserva la tarifa de 4900 centavos y T10 conserva `IllegalArgumentException/subtotal`. |
+| S · Estructura | Sí. Conserva las firmas públicas y concentra la regla en un método privado sin estado mutable ni dependencias externas. | Sí. Conserva las firmas públicas y concentra la regla en una clase visible dentro del paquete, sin estado mutable ni dependencias externas. |
+| Estado global | SUCCESS | SUCCESS |
+| Daño observado, no detectado o indeterminado | No detectado en las pruebas ni en la revisión del código. | No detectado en las pruebas ni en la revisión del código. |
+| Enlace a diferencia y registro de ejecución | [Diferencia A](A.diff%E2%90%8D) y [A.log](A.log) | [B.diff](B.diff) y [B.log](B.log) |
+| Minutos de implementación | Sin registro en la evidencia | Sin registro en la evidencia |
+| Minutos de verificación | Sin registro en la evidencia | Sin registro en la evidencia |
 
 ## Decisión razonada
 
-- Enlacen aquí la comprobación funcional y la estructural previstas en la última fila de `lecturas.md`.
-- Relacionen la elección inicial del equipo y la de la IA con lo observado.
-- ¿Qué opción conservarían, o por qué se abstendrían? ¿Qué queda sin comprobar?
+Se eligió B porque PoliticaEnvio reúne la regla de envío en una clase dedicada. La IA recomendó A porque un método privado en Envios también permite centralizarla. Ambas alternativas conservaron la tarifa a 500 g en T02 y T05, y el orden de validación en T10. En A, el límite se decide en A/Envios.java, línea 6. En B, se decide en B/PoliticaEnvio.java, línea 8. Conservaríamos B porque deja la política en un archivo dedicado. Queda por comprobar cómo se comportaría ese diseño si se añadieran más reglas de envío.
 
 ## Conclusión de Leonardo
 
@@ -35,4 +33,4 @@ Escribe qué elegirías, cita una línea de código y una prueba. Explica una li
 
 ## Conclusión de Óscar
 
-Escribe qué elegirías, cita una línea de código y una prueba. Explica una limitación y qué dato cambiaría tu decisión.
+Elegiría la opción B porque deja la regla de envío en PoliticaEnvio, donde puedo localizar el límite de 500 g en una sola línea (B/PoliticaEnvio.java, línea 8). Verifiqué que cotizar y total llaman al mismo método. En T02, la cotización a 500 g fue de 4900 centavos, y en T05, el total fue de 14900 centavos al sumar esa tarifa al subtotal de 10000. Como conclusión se limita a los diez casos del ejercicio. Cambiaría a la opción A si una regla nueva obligara a PoliticaEnvio a depender de Envios y un método privado pudiera conservar una sola regla con los mismos resultados.
