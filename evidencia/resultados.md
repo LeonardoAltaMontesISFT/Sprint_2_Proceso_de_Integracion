@@ -19,7 +19,7 @@
 | S · Estructura | Sí. Conserva las firmas públicas y concentra la regla en un método privado sin estado mutable ni dependencias externas. | Sí. Conserva las firmas públicas y concentra la regla en una clase visible dentro del paquete, sin estado mutable ni dependencias externas. |
 | Estado global | SUCCESS | SUCCESS |
 | Daño observado, no detectado o indeterminado | No detectado en las pruebas ni en la revisión del código. | No detectado en las pruebas ni en la revisión del código. |
-| Enlace a diferencia y registro de ejecución | [Diferencia A](A.diff%E2%90%8D) y [A.log](A.log) | [B.diff](B.diff) y [B.log](B.log) |
+| Enlace a diferencia y registro de ejecución | [A.diff](A.diff) y [A.log](A.log) | [B.diff](B.diff) y [B.log](B.log) |
 | Minutos de implementación | Sin registro en la evidencia | Sin registro en la evidencia |
 | Minutos de verificación | Sin registro en la evidencia | Sin registro en la evidencia |
 
