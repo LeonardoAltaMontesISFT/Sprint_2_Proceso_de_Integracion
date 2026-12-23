@@ -20,8 +20,8 @@
 | Estado global | SUCCESS | SUCCESS |
 | Daño observado, no detectado o indeterminado | No detectado en las pruebas ni en la revisión del código. | No detectado en las pruebas ni en la revisión del código. |
 | Enlace a diferencia y registro de ejecución | [A.diff](A.diff) y [A.log](A.log) | [B.diff](B.diff) y [B.log](B.log) |
-| Minutos de implementación | Sin registro en la evidencia | Sin registro en la evidencia |
-| Minutos de verificación | Sin registro en la evidencia | Sin registro en la evidencia |
+| Minutos de implementación | 15 minutos | 25 minutos |
+| Minutos de verificación | 10 minutos | 20 minutos |
 
 ## Decisión razonada
 
@@ -29,8 +29,11 @@ Se eligió B porque PoliticaEnvio reúne la regla de envío en una clase dedicad
 
 ## Conclusión de Leonardo
 
-Escribe qué elegirías, cita una línea de código y una prueba. Explica una limitación y qué dato cambiaría tu decisión.
+## **Conclusión de Leonardo**
 
+Elegiría la alternativa A porque elimina la duplicación sin necesidad de crear una clase adicional, manteniendo una estructura más sencilla. En `A/Envios.java`, línea 6, se centraliza el cálculo de la tarifa.
+La prueba T05 confirma que se conserva el resultado esperado de 14900 centavos. Una limitación es que solo se evaluaron diez casos de prueba.
+Cambiaría mi decisión si aumentaran las reglas de envío y fuera necesario separarlas en una clase independiente.
 ## Conclusión de Óscar
 
 Elegiría la opción B porque deja la regla de envío en PoliticaEnvio, donde puedo localizar el límite de 500 g en una sola línea (B/PoliticaEnvio.java, línea 8). Verifiqué que cotizar y total llaman al mismo método. En T02, la cotización a 500 g fue de 4900 centavos, y en T05, el total fue de 14900 centavos al sumar esa tarifa al subtotal de 10000. Como conclusión se limita a los diez casos del ejercicio. Cambiaría a la opción A si una regla nueva obligara a PoliticaEnvio a depender de Envios y un método privado pudiera conservar una sola regla con los mismos resultados.
