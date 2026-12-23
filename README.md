@@ -54,6 +54,15 @@ bash verificar.sh B
 
 El `echo $?` que sigue al control debe imprimir `1`. Ese código corresponde al fallo intencional de T02. Continúen con A y B.
 
+## Tiempos registrados
+
+| Variante | Implementación | Verificación |
+|---|---|---|
+| A | 15 minutos | 10 minutos |
+| B | 25 minutos | 20 minutos |
+
+Los tiempos corresponden a los registrados en [resultados.md](evidencia/resultados.md#comparación).
+
 ## Comparación con el commit de preparación
 
 El commit de preparación es `7109f30874bc1294a0d3eda1ccfc254836676745`. Desde la copia limpia, comparen la versión clonada con ese commit. La segunda comparación verifica la batería contra el commit en el que se completaron los diez casos.
@@ -69,4 +78,3 @@ En la reproducción realizada, la primera comparación mostró solo la incorpora
 
 - Los resultados abarcan los diez casos de este ejercicio. La revisión estructural comprueba que las dos operaciones compartan la regla de envío y conserven su interfaz pública.
 - A y B se compararon con la batería completa. El [registro histórico del control](evidencia/control_4casos.log) corresponde a la batería de cuatro casos y se conserva como antecedente.
-- La evidencia disponible carece de mediciones de tiempo para comparar la implementación y la verificación de ambas alternativas.

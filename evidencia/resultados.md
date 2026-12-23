@@ -5,6 +5,7 @@
 - Las dos ejecuciones de la base coincidieron en los diez casos y terminaron con `casos=10 fallos=0`.
 - En el control se cambió `<= 500` por `< 500` únicamente en `cotizar`. T02 fue el único fallo. A 500 g, la cotización subió de 4900 a 7900 centavos, una diferencia de 3000 centavos. T05 siguió pasando con 14900 porque `total` conserva su propia regla.
 - La comparación mostró un cambio en `Pruebas.java`. El commit de preparación (`7109f30`) tenía cuatro casos y la versión actual tiene diez. Los seis casos añadidos vienen del commit `c72a06b` de Óscar. La base, el control, el script y los archivos de la decisión previa coinciden con el commit de preparación.
+- El commit de preparación `7109f30` contenía un registro del control con cuatro casos. Los dos registros de la base con diez casos se incorporaron desde `c72a06b`. En `43ae435` se actualizó [control.log](control.log) con la batería completa. T02 siguió siendo el único fallo. El registro anterior se conserva como [control_4casos.log](control_4casos.log).
 
 ## Comparación
 
@@ -25,7 +26,9 @@
 
 ## Decisión razonada
 
-Se eligió B porque PoliticaEnvio reúne la regla de envío en una clase dedicada. La IA recomendó A porque un método privado en Envios también permite centralizarla. Ambas alternativas conservaron la tarifa a 500 g en T02 y T05, y el orden de validación en T10. En A, el límite se decide en A/Envios.java, línea 6. En B, se decide en B/PoliticaEnvio.java, línea 8. Conservaríamos B porque deja la política en un archivo dedicado. Queda por comprobar cómo se comportaría ese diseño si se añadieran más reglas de envío.
+La elección inicial del equipo fue B. La IA recomendó A porque un método privado en Envios también permite centralizar la regla de envío. Ambas alternativas conservaron la tarifa a 500 g en T02 y T05, y el orden de validación en T10. En A, el límite se decide en A/Envios.java, línea 6. En B, se decide en B/PoliticaEnvio.java, línea 8.
+
+Como ambas alternativas aprobaron las diez pruebas y dejaron una sola regla de envío, la ubicación de esa regla sirvió para desempatar. Preferimos B porque `PoliticaEnvio` reúne la política en una clase dedicada dentro del paquete. `cotizar` y `total` delegan el cálculo a esa clase y conservan sus firmas públicas. Queda por comprobar cómo se comportaría ese diseño si se añadieran más reglas de envío.
 
 ## Conclusión de Leonardo
 
